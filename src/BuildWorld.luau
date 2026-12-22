@@ -92,9 +92,12 @@ p("CaminoEntrada",Vector3.new(12,.15,44),Vector3.new(0,-.5,54),C.white,Enum.Mate
 
 -- Subsuelo compartido.
 p("PisoSubsuelo",Vector3.new(178,1,65),Vector3.new(0,-12.5,-4),C.concrete,Enum.Material.Concrete)
-p("RampaParqueo",Vector3.new(10,1,33),Vector3.new(76,-6,35),C.concrete,Enum.Material.Concrete).CFrame=CFrame.new(76,-6,35)*CFrame.Angles(math.rad(-22),0,0)
-for _,x in ipairs({70.5,81.5}) do
-    p("BordeRampa",Vector3.new(.5,2,34),Vector3.new(x,-5,35),C.dark,Enum.Material.Metal).CFrame=CFrame.new(x,-5,35)*CFrame.Angles(math.rad(-22),0,0)
+p("RampaParqueo",Vector3.new(12,1,38),Vector3.new(76,-7.3,35),C.concrete,Enum.Material.Concrete).CFrame=CFrame.new(76,-7.3,35)*CFrame.Angles(math.rad(-17.5),0,0)
+for _,x in ipairs({70,82}) do
+    p("BordeRampa",Vector3.new(.5,2,38),Vector3.new(x,-6.3,35),C.dark,Enum.Material.Metal).CFrame=CFrame.new(x,-6.3,35)*CFrame.Angles(math.rad(-17.5),0,0)
+end
+for _,entry in ipairs({{"Oeste",69.5},{"Este",82.5}}) do
+    p("MuroContencionRampa"..entry[1],Vector3.new(1,11,25),Vector3.new(entry[2],-7,40.5),C.concrete,Enum.Material.Concrete)
 end
 for _,x in ipairs({-84,84}) do p("MuroSubsuelo",Vector3.new(1,11,65),Vector3.new(x,-6,-4),C.wall,Enum.Material.Concrete) end
 p("MuroSubsueloPosterior",Vector3.new(168,11,1),Vector3.new(0,-6,-37),C.wall,Enum.Material.Concrete)
@@ -210,8 +213,8 @@ local board=prop("TableroJornada",Vector3.new(5,6,1),Vector3.new(-12,3,29),C.blu
 local alarmReset=prop("CentralAlarma",Vector3.new(3,4,1),Vector3.new(11,2,28),C.red,"CENTRAL DE ALARMA","AlarmReset")
 local mainGate=prop("PuertaPrincipal",Vector3.new(7,7,1),Vector3.new(0,3.5,21),C.steel,"ENTRADA PRINCIPAL","Job",{JobId="main_gate"})
 local sideGate=prop("EntradaSecundaria",Vector3.new(6,6,1),Vector3.new(-65,3,22),C.steel,"ENTRADA SECUNDARIA")
-local garageGate=prop("PuertaParqueo",Vector3.new(9,7,1),Vector3.new(76,3.5,51),C.steel,"PARQUEO","Job",{JobId="garage_gate"})
-garageGate.CanCollide=false
+local garageGate=prop("ControlAccesoParqueo",Vector3.new(2,3,1),Vector3.new(84,0,51),C.blue,"PARQUEO","Job",{JobId="garage_gate"})
+garageGate.CanCollide=true
 mainGate.CanCollide=false
 sideGate.CanCollide=false
 
